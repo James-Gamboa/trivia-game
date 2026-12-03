@@ -35,7 +35,7 @@ const Question = ({ category, onAnswer, usedQuestions, setUsedQuestions, onNextQ
         if (unusedQuestions.length === 0) {
           setUsedQuestions([]);
         } else {
-          const randomQuestion = unusedQuestions[Math.floor(Math.random() * unusedQuestions.length)];
+          const randomQuestion = unusedQuestions[Math.floor(randomFloat() * unusedQuestions.length)];
           setQuestion(randomQuestion);
           setUsedQuestions([...usedQuestions, randomQuestion.id]);
           setSelectedOption(null);
@@ -103,3 +103,8 @@ const Question = ({ category, onAnswer, usedQuestions, setUsedQuestions, onNextQ
 };
 
 export default Question;
+
+/** Uniform float in [0, 1) backed by the Web Crypto API. */
+function randomFloat() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}
