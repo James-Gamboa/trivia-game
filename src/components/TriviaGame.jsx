@@ -50,7 +50,7 @@ const TriviaGame = () => {
   };
 
   const handleRandomCategory = () => {
-    const randomCategoryIndex = Math.floor(Math.random() * categoriesWithUnderscores.length);
+    const randomCategoryIndex = Math.floor(randomFloat() * categoriesWithUnderscores.length);
     const randomCategory = categoriesWithUnderscores[randomCategoryIndex];
     handleCategorySelection(randomCategory);
   };
@@ -103,3 +103,8 @@ const TriviaGame = () => {
 };
 
 export default TriviaGame;
+
+/** Uniform float in [0, 1) backed by the Web Crypto API. */
+function randomFloat() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}
